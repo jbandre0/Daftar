@@ -52,3 +52,14 @@
   .nav .account-wrap { display: flex; justify-content: center; }
   .main { padding-inline-start: calc(var(--rail-w) + var(--sp-6)); padding-block-end: var(--sp-6); }
 }
+
+/* Logo: the leather tile, and the wordmark beside it when asked */
+.logo { display: inline-flex; align-items: center; gap: var(--sp-3); }
+.logo img { display: block; border-radius: 22.5%; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); }
+.logo-word { font-family: var(--font-serif); font-weight: 700; font-size: 1.6rem; letter-spacing: -0.01em; color: var(--ash); }
+.nav .brand { display: none; }
+.auth-logo { margin-block-end: var(--sp-5); }
+@media (min-width: 900px) {
+  .nav .brand { display: flex; justify-content: center; margin-block-end: var(--sp-3); padding: 0; min-height: 0; }
+  .nav .brand::after { display: none; }
+}

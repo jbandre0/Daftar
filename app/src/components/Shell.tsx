@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Logo } from './Logo'
 import { Parchment } from './Parchment'
 import { useAuth } from '../auth'
 import { Lamp, MagnifyingGlass, PencilSimple, Envelope, Vault as VaultIcon } from '@phosphor-icons/react'
@@ -9,11 +11,19 @@ export function Shell() {
   const { profile, session } = useAuth()
   const { pathname } = useLocation()
   const paper = /^(\/dev)?\/(write|read)(\/|$)/.test(pathname)
+  useEffect(() => {
+    const page = pathname.split('/').filter(Boolean)[0]
+    const names: Record<string, string> = { browse: 'Browse', write: 'Write', read: 'Read', letters: 'Letters', vault: 'Vault', settings: 'Settings', chapters: 'Chapters', unlock: 'Unlock' }
+    document.title = names[page] ? `${names[page]} · Daftar` : 'Daftar'
+  }, [pathname])
   const initial = (profile?.display_name || session?.user.email || '·').trim().charAt(0).toUpperCase()
   return (
     <div className="shell" data-surface={paper ? 'paper' : 'desk'}>
       <Parchment />
       <nav className="nav" aria-label="Main">
+        <NavLink to="/" end className="brand" aria-label="Daftar, home">
+          <Logo size={44} />
+        </NavLink>
         <NavLink to="/" end>
           <Lamp {...ICON} aria-hidden />
           <span>Desk</span>

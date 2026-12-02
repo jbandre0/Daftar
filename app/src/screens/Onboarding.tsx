@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { saveDisplayName } from '../lib/account'
 import { useAuth } from '../auth'
+import { Logo } from '../components/Logo'
 
 type Step = 'email' | 'check' | 'name'
 
@@ -59,6 +60,7 @@ export function Onboarding() {
 
   return (
     <div className="screen auth">
+      <Logo size={72} className="auth-logo" />
       <h1 className="screen-title">Daftar</h1>
       <p className="screen-sub">The journal you actually own.</p>
 

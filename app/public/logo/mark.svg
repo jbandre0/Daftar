@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 825" fill="none">
+  <!-- Daftar mark: an open book whose spine ends in a fountain-pen nib -->
+  <rect x="45" y="190" width="715" height="435" rx="42" fill="#2B1D14"/>
+  <rect x="80" y="150" width="640" height="90" rx="14" fill="#2B1D14"/>
+  <rect x="100" y="172" width="600" height="425" rx="10" fill="#E6D0A0"/>
+  <path d="M628 130 L668 126 L676 520 C610 556 500 590 408 606 L408 250 Z" fill="#F0DEB4" stroke="#8A5A24" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M136 152 C258 156 352 196 392 252 L392 600 C340 566 220 556 136 546 Z" fill="#F7ECCE" stroke="#8A5A24" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M392 252 C438 172 540 124 612 56 C632 190 626 380 618 506 C560 540 470 570 392 600 Z" fill="#F7ECCE" stroke="#8A5A24" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M412 592 C480 566 560 540 618 520" stroke="#C9A96A" stroke-width="10" stroke-linecap="round"/>
+  <path d="M345 626 H445 C445 672 442 704 436 734 L396 792 L354 734 C348 704 345 672 345 626 Z" fill="#2B1D14"/>
+  <circle cx="395" cy="692" r="13" fill="#F7ECCE"/>
+  <path d="M395 702 V786" stroke="#F7ECCE" stroke-width="7" stroke-linecap="round"/>
+  <path d="M367 66 Q367 108 409 108 Q367 108 367 150 Q367 108 325 108 Q367 108 367 66Z" fill="#8A5A24"/>
+  <path d="M467 28 Q467 50 489 50 Q467 50 467 72 Q467 50 445 50 Q467 50 467 28Z" fill="#C9A96A"/>
+  <path d="M190 198 Q190 220 212 220 Q190 220 190 242 Q190 220 168 220 Q190 220 190 198Z" fill="#C9A96A"/>
+  <path d="M237 668 Q237 705 274 705 Q237 705 237 742 Q237 705 200 705 Q237 705 237 668Z" fill="#C9A96A"/>
+</svg>

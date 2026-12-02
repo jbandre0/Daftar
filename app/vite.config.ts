@@ -16,7 +16,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['grain.svg', 'favicon.svg', 'fonts/*.woff2'],
+      includeAssets: ['grain.svg', 'favicon.svg', 'logo/*.svg', 'fonts/*.woff2'],
       manifest: {
         name: 'Daftar',
         short_name: 'Daftar',

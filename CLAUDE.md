@@ -147,6 +147,10 @@ App lives in `app/`: Vite + React + TypeScript, vite-plugin-pwa, react-router, P
 - Write footer "Delete entry" (inline confirm) = soft delete: `deleteEntryRemote` sets `entries.deleted_at` (RLS: can_edit; online only). Lists, search, Read and exports already skip deleted rows. The session is flushed first (so the row exists), then `EntrySession.discard()` stops saves and removes this device's draft and rescue copy. No restore UI yet; the row stays in the database.
 - Writing styles (`WRITING_STYLES` in `theme.tsx`, `html[data-write]`): book (default), print (Patrick Hand), notebook (Kalam), pen (Caveat), hand (Windsong, shown as "Flourish"). Each sets `--write-font/size/lh` in components.css; Arabic paragraphs stay in book type. Fonts are self-hosted in `public/fonts` with `@font-face` in fonts.css.
 
+## Logo
+- Source of truth: `app/public/logo/mark.svg` (open book ending in a pen nib, redrawn as vector from the user's logo sheet). `node app/scripts/logo.mjs` regenerates `logo/app-icon.svg`, `favicon.svg` (nib on a cream disc), and `icons/` (192, 512, maskable, apple-touch, favicon-32).
+- `components/Logo.tsx` shows the leather tile (optional serif wordmark). Used in the desktop rail (`.brand`) and the sign-in screen. `Shell` sets `document.title` per screen ("Browse · Daftar").
+
 ## Status
 Phase 9 complete (not yet exercised against Lemon Squeezy or a deployed function): migration 0010, webhook Edge Function, Unlock screen, trial messaging, refund/read-only states. 148 DB checks, SQL rules mutation-tested (9 of 10; the survivor is an unreachable label).
 Phase 8 complete: migration 0009, prompt seed validator + SQL loader, die with no-repeat-in-20 roll, Desk card with depth/mood/time filters, Write-about-this handoff. 141 DB checks, 245 client tests (roll/filter logic mutation-tested). Real Supabase: run 0009, re-run rls.test.sql, then load prompts.sql.
