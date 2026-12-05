@@ -2,17 +2,15 @@ import { useState, type FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { saveDisplayName } from '../lib/account'
+import { signInProblem } from '../lib/signIn'
 import { useAuth } from '../auth'
 import { Logo } from '../components/Logo'
-
-type Step = 'email' | 'check' | 'name'
 
 export function Onboarding() {
   const { session, profile, refresh } = useAuth()
   const navigate = useNavigate()
-  const [step, setStep] = useState<Step>('email')
   const [email, setEmail] = useState('')
-  const [code, setCode] = useState('')
+  const [password, setPassword] = useState('')
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -22,26 +20,16 @@ export function Onboarding() {
   // Signed in but unnamed: the name step.
   const showName = !!session && !!profile && !profile.display_name
 
-  async function sendLink(e: FormEvent) {
+  // There is no sign-up here: accounts are invite-only (created in the Supabase dashboard) and shared with
+  // the owner's other apps on the same project, so one email and password opens them all.
+  async function signIn(e: FormEvent) {
     e.preventDefault()
     setBusy(true)
     setError('')
-    const { error } = await supabase.auth.signInWithOtp({
-      email: email.trim(),
-      options: { emailRedirectTo: window.location.origin + import.meta.env.BASE_URL + 'welcome' },
-    })
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
     setBusy(false)
-    if (error) setError("Couldn't send that. Check the address and try again.")
-    else setStep('check')
-  }
-
-  async function verifyCode(e: FormEvent) {
-    e.preventDefault()
-    setBusy(true)
-    setError('')
-    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'email' })
-    setBusy(false)
-    if (error) setError("That code didn't work. It may have expired. Ask for a new one.")
+    // on success the auth listener supplies the session and this screen moves on
+    if (error) setError(signInProblem(error))
   }
 
   async function saveName(e: FormEvent) {
@@ -76,40 +64,22 @@ export function Onboarding() {
             Continue
           </button>
         </form>
-      ) : step === 'email' ? (
-        <form className="card stack" onSubmit={sendLink}>
+      ) : (
+        <form className="card stack" onSubmit={signIn}>
           <h2>Sign in</h2>
-          <p>No password. We'll email you a link and a six-digit code.</p>
           <label className="field">
             <span className="sr-only">Email address</span>
-            <input type="email" required autoFocus autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input type="email" required autoFocus autoComplete="username" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </label>
-          {error && <p className="form-error" role="alert">{error}</p>}
-          <button className="btn btn-primary" disabled={busy || !email}>
-            Send my link
-          </button>
-          <p className="fine">Your trial runs for 21 days and starts when you sign in.</p>
-        </form>
-      ) : (
-        <form className="card stack" onSubmit={verifyCode}>
-          <h2>Check your email</h2>
-          <p>
-            We sent a link to <strong>{email}</strong>. Open it on this device, or type the six-digit code here. On an
-            iPhone home-screen app, the code is the way in.
-          </p>
           <label className="field">
-            <span className="sr-only">Six-digit code</span>
-            <input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={8} placeholder="123456" value={code} onChange={(e) => setCode(e.target.value)} />
+            <span className="sr-only">Password</span>
+            <input type="password" required autoComplete="current-password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
           </label>
           {error && <p className="form-error" role="alert">{error}</p>}
-          <div className="row">
-            <button className="btn btn-primary" disabled={busy || code.trim().length < 6}>
-              Enter
-            </button>
-            <button type="button" className="btn btn-quiet" onClick={() => { setStep('email'); setCode(''); setError('') }}>
-              Use a different email
-            </button>
-          </div>
+          <button className="btn btn-primary" disabled={busy || !email || !password}>
+            {busy ? 'Signing in…' : 'Sign in'}
+          </button>
+          <p className="fine">Forgot your password? Ask whoever set up your account for a new one.</p>
         </form>
       )}
     </div>

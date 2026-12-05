@@ -56,6 +56,24 @@ function RealAuthProvider({ children }: { children: ReactNode }) {
     void refresh()
   }, [refresh])
 
+  // A long-open app would otherwise keep showing the profile it loaded at start
+  // (e.g. "Last backup" stamped by the nightly job). Reload when the tab comes back.
+  useEffect(() => {
+    if (!userId) return
+    let last = Date.now()
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible' || Date.now() - last < 30_000) return
+      last = Date.now()
+      void refresh()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('focus', onVisible)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('focus', onVisible)
+    }
+  }, [userId, refresh])
+
   const signOut = useCallback(async () => {
     await supabase.auth.signOut()
   }, [])

@@ -360,9 +360,13 @@ async function backupWith(sb: SupabaseClient, cfg: Config, state: BackupState) {
   // the Desk's "Last backup" line counts this as a backup (best effort: a failure here never fails the run)
   try {
     const { data } = await sb.auth.getUser()
-    if (data.user) await sb.from('profiles').update({ last_export_at: new Date().toISOString() }).eq('id', data.user.id)
-  } catch {
+    if (data.user) {
+      const { error } = await sb.from('profiles').update({ last_export_at: new Date().toISOString() }).eq('id', data.user.id)
+      if (error) log(`Could not update the Desk's "Last backup" line: ${error.message}`)
+    }
+  } catch (e) {
     /* the backup is on disk; this line is only a courtesy */
+    log(`Could not update the Desk's "Last backup" line: ${e instanceof Error ? e.message : String(e)}`)
   }
   return result
 }

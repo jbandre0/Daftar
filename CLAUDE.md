@@ -151,6 +151,11 @@ App lives in `app/`: Vite + React + TypeScript, vite-plugin-pwa, react-router, P
 - Source of truth: `app/public/logo/mark.svg` (open book ending in a pen nib, redrawn as vector from the user's logo sheet). `node app/scripts/logo.mjs` regenerates `logo/app-icon.svg`, `favicon.svg` (nib on a cream disc), and `icons/` (192, 512, maskable, apple-touch, favicon-32).
 - `components/Logo.tsx` shows the leather tile (optional serif wordmark). Used in the desktop rail (`.brand`) and the sign-in screen. `Shell` sets `document.title` per screen ("Browse · Daftar").
 
+## Sign-in
+- Email + password only (`signInWithPassword`), replacing the spec's magic link (user decision, 2026-12-05). The Supabase project is SHARED with Wayfarer and Putt Putt, so it is one account and one password across them; changing it anywhere changes it everywhere.
+- No sign-up or forgot-password screen: users are added in the Supabase dashboard (Add user, Auto Confirm) and reset by SQL (Wayfarer `docs/PLAN.md` "People and passwords"). Before selling Daftar, it needs its own sign-up and reset.
+- Don't turn off project-wide settings (signups, email provider) or change them without checking the other apps. The nightly backup CLI still signs in by magic link.
+
 ## Status
 Phase 9 complete (not yet exercised against Lemon Squeezy or a deployed function): migration 0010, webhook Edge Function, Unlock screen, trial messaging, refund/read-only states. 148 DB checks, SQL rules mutation-tested (9 of 10; the survivor is an unreachable label).
 Phase 8 complete: migration 0009, prompt seed validator + SQL loader, die with no-repeat-in-20 roll, Desk card with depth/mood/time filters, Write-about-this handoff. 141 DB checks, 245 client tests (roll/filter logic mutation-tested). Real Supabase: run 0009, re-run rls.test.sql, then load prompts.sql.
